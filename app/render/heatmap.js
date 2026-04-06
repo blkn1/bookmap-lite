@@ -272,7 +272,7 @@
       if (columns[c].maxQty > maxQty) maxQty = columns[c].maxQty;
     }
 
-    if (maxQty <= 0) {
+    if (!Number.isFinite(maxQty) || maxQty <= 0) {
       drawPriceTrail(minPrice, tickSize, rowHeight, w, h);
       drawBboLines(minPrice, tickSize, rowHeight, w, h);
       drawPriceAxis(minPrice, tickSize, rowHeight, w, h, colWidth);
@@ -374,12 +374,15 @@
           return x[1];
         })
       ),
-      maxQty: Math.max.apply(
-        null,
-        priceArr.map(function (x) {
-          return x[1];
-        })
-      ),
+      maxQty:
+        priceArr.length > 0
+          ? Math.max.apply(
+              null,
+              priceArr.map(function (x) {
+                return x[1];
+              })
+            )
+          : 0,
     };
   }
 
