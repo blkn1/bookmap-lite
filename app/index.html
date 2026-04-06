@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bookmap Lite</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <input id="symbol-input" type="text" value="BTCUSDT" placeholder="Symbol (e.g. BTCUSDT)" />
+      <button id="connect-btn" type="button">Connect</button>
+    </header>
+
+    <main class="main">
+      <canvas id="heatmap-canvas"></canvas>
+    </main>
+
+    <div id="tape"></div>
+
+    <script src="ws/orderbook.js"></script>
+    <script src="ws/trades.js"></script>
+    <script src="render/heatmap.js"></script>
+    <script src="render/dots.js"></script>
+    <script src="render/bbo.js"></script>
+    <script src="render/cob.js"></script>
+    <script src="ui/controls.js"></script>
+  </body>
+</html>

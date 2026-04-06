@@ -1,0 +1,72 @@
+:root {
+  --bg: #0d0d0d;
+  --fg: #e0e0e0;
+  --header-height: 56px;
+  --tape-height: 96px;
+  --border: #242424;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: Arial, sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+#symbol-input {
+  min-width: 180px;
+  padding: 8px 10px;
+  background: #141414;
+  color: var(--fg);
+  border: 1px solid #2f2f2f;
+}
+
+#connect-btn {
+  padding: 8px 12px;
+  border: 1px solid #3a3a3a;
+  background: #1b1b1b;
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.main {
+  height: calc(100vh - var(--header-height) - var(--tape-height));
+  min-height: 240px;
+}
+
+#heatmap-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #0d0d0d;
+}
+
+#tape {
+  height: var(--tape-height);
+  border-top: 1px solid var(--border);
+  overflow-y: auto;
+  padding: 8px 12px;
+  font-size: 13px;
+}
