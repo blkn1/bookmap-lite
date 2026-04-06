@@ -1,5 +1,5 @@
 (function () {
-  var DELTA_WINDOW_MS = 10000;
+  var DELTA_WINDOW_MS = 30000;
   var TICK_MS = 200;
   var MAX_HISTORY = 300;
 
@@ -41,7 +41,7 @@
     el.style.padding = "4px 8px";
     el.style.borderRadius = "4px";
     el.style.color = "#888888";
-    el.textContent = "Δ 10s: +0 (+0.0%)";
+    el.textContent = "Δ 30s: +0 (+0.0%)";
 
     parent.appendChild(el);
     return el;
@@ -134,13 +134,45 @@
     }
     window.__deltaHistory = deltaHistory;
 
-    displayEl.style.color = pickColor(out.deltaPercent);
-    displayEl.textContent =
-      "Δ 10s: " +
+    var events = window.WallTracker ? window.WallTracker.getEvents() : [];
+    var now = Date.now();
+    var cutoff = now - 30000;
+    var recent = events.filter(function (e) {
+      return e.time >= cutoff;
+    });
+    var bidAbs = recent.filter(function (e) {
+      return e.status === "absorbed" && e.side === "bid";
+    }).length;
+    var askAbs = recent.filter(function (e) {
+      return e.status === "absorbed" && e.side === "ask";
+    }).length;
+    var canceled = recent.filter(function (e) {
+      return e.status === "canceled";
+    }).length;
+
+    var totalAbs = bidAbs + askAbs;
+    var canColor = canceled > totalAbs * 2 ? "#ff6644" : "#666666";
+    displayEl.innerHTML =
+      "<span style='color:" +
+      pickColor(out.deltaPercent) +
+      "'>" +
+      "Δ 30s: " +
       formatSigned(out.delta, 0) +
       " (" +
       formatSigned(out.deltaPercent, 1) +
-      "%)";
+      "%)" +
+      "</span>" +
+      "  <span style='color:#ff6644'>bABS:" +
+      bidAbs +
+      "</span>" +
+      " <span style='color:#00ff88'>aABS:" +
+      askAbs +
+      "</span>" +
+      "   <span style='color:" +
+      canColor +
+      "'>CAN:" +
+      canceled +
+      "</span>";
   }
 
   function init() {
