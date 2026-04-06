@@ -129,6 +129,10 @@
       }
 
       safeOnTradeUpdate(trade);
+
+      if (window.WallTracker && typeof window.WallTracker.onTrade === "function") {
+        window.WallTracker.onTrade(trade.price, trade.qty, trade.side);
+      }
     };
 
     ws.onerror = function () {

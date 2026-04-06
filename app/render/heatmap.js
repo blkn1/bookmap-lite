@@ -417,6 +417,13 @@
       if (columns.length > MAX_COLS) {
         columns.shift();
       }
+
+      if (window.WallTracker && typeof window.WallTracker.onDepthUpdate === "function") {
+        window.WallTracker.onDepthUpdate(
+          Array.isArray(bids) ? bids : [],
+          Array.isArray(asks) ? asks : []
+        );
+      }
       columnTimes.push(Date.now());
       if (columnTimes.length > MAX_COLS) columnTimes.shift();
 

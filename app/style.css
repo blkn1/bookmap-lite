@@ -52,7 +52,7 @@ body {
 }
 
 .main {
-  height: calc(100vh - var(--header-height) - var(--tape-height));
+  height: calc(100vh - var(--header-height) - var(--tape-height) - 80px);
   min-height: 240px;
 }
 
@@ -61,6 +61,87 @@ body {
   width: 100%;
   height: 100%;
   background: #0d0d0d;
+}
+
+#wall-panel {
+  height: 80px;
+  border-top: 1px solid #1a1a1a;
+  border-bottom: 1px solid #1a1a1a;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  font-family: monospace;
+  font-size: 11px;
+  background: #080808;
+}
+
+.wp-event {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 90px;
+  padding: 4px 6px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  flex-shrink: 0;
+}
+
+.wp-event.absorbed {
+  border-color: #00aa55;
+  background: #001a0e;
+}
+
+.wp-event.canceled {
+  border-color: #444;
+  background: #0d0d0d;
+}
+
+.wp-event.new-wall {
+  border-color: #886600;
+  background: #1a1200;
+}
+
+.wp-event.refill {
+  border-color: #334;
+  background: #090910;
+}
+
+.wp-label {
+  font-size: 10px;
+  opacity: 0.6;
+}
+
+.wp-status {
+  font-weight: bold;
+  font-size: 11px;
+}
+
+.wp-status.absorbed {
+  color: #00ff88;
+}
+
+.wp-status.canceled {
+  color: #666;
+}
+
+.wp-status.new-wall {
+  color: #ffcc00;
+}
+
+.wp-status.refill {
+  color: #5566aa;
+}
+
+.wp-price {
+  font-size: 11px;
+  color: #ccc;
+}
+
+.wp-delta {
+  font-size: 10px;
+  opacity: 0.5;
 }
 
 #tape {
